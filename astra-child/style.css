@@ -1,0 +1,631 @@
+/* =========================================
+Astra Child Theme
+Theme Name: Astra Child
+Theme URI: https://follixyl.com/astra-child
+Description: Child theme pour Astra avec effets cover, H2 hover-underline, footer et bouton glow
+Author: ALAA
+Template: astra
+Version: 1.0
+========================================= */
+/* =========================================
+Astra Child Theme – Texte non sélectionnable sur tout le site
+========================================= */
+
+
+/* Empêche la sélection texte partout (desktop, tablette, mobile) */
+body, body * {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    cursor: default !important;
+}
+
+/* Réactiver le curseur main pour les éléments cliquables */
+a, button, input, textarea, select, label {
+    cursor: pointer !important;
+}
+
+/* Réactiver les icônes sociales */
+.header-social-inner-wrap a,
+.ast-header-social-1-wrap a {
+    cursor: pointer !important;
+}
+
+
+/* ===============================
+1. Cover Animé + Shutter + Zoom
+=============================== */
+.wp-block-cover {
+    position: relative;
+    overflow: hidden;
+}
+.wp-block-cover__background.has-background-dim-0,
+.wp-block-cover__background.has-background-dim-20 {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: left;
+    transform: scaleX(1);
+    animation: shutterOut 1s forwards;
+    transition: transform 1s ease-in-out;
+}
+@keyframes shutterOut {
+    0% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+}
+.wp-block-cover:hover .wp-block-cover__background.has-background-dim-0,
+.wp-block-cover:hover .wp-block-cover__background.has-background-dim-20 {
+    transform: scaleX(1);
+    animation: shutterOut 1s forwards;
+}
+.wp-block-cover__inner-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeInUp 1.5s forwards 0.5s;
+    padding: clamp(10px, 4vw, 40px);
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.wp-block-cover__inner-container .wp-block-button {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards 1s;
+}
+.wp-block-cover.is-light {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease;
+}
+.wp-block-cover.is-light .wp-block-cover__image-background {
+    transition: transform 0.5s ease-in-out;
+}
+.wp-block-cover.is-light:hover .wp-block-cover__image-background {
+    transform: scale(1.1);
+}
+.wp-block-cover.is-light .wp-block-cover__background {
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+.wp-block-cover.is-light:hover .wp-block-cover__background {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+.wp-block-cover.is-light:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+2. Responsive Cover
+=============================== */
+.wp-block-cover__inner-container h2 {
+    font-size: clamp(28px, 6vw, 60px);
+    line-height: 1.1;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+    word-wrap: break-word;
+}
+.wp-block-spacer {
+    height: clamp(20px, 6vh, 72px);
+}
+.wp-block-button__link {
+    display: inline-block;
+    font-size: clamp(14px, 3.5vw, 16px);
+    padding: 12px 26px;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: #064b74;
+    color: #fff !important;
+    border: none;
+    border-radius: 0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.wp-block-button__link:hover {
+    background-color: #046099;
+    transform: translateY(-2px);
+}
+
+/* ===============================
+3. Responsive général et animations
+=============================== */
+@media (max-width: 1024px) {
+    .wp-block-cover__inner-container { transform: translateY(30px); font-size: 0.95rem; }
+    .wp-block-cover__inner-container .wp-block-button { transform: translateY(15px); }
+    .wp-block-cover.is-light:hover .wp-block-cover__image-background { transform: scale(1.05); }
+    .wp-block-cover.is-light:hover .wp-block-cover__background { transform: scale(1.02); }
+}
+@media (max-width: 768px) {
+    .wp-block-cover__inner-container { transform: translateY(20px); font-size: 0.85rem; padding: 0 1rem; text-align: center; }
+    .wp-block-buttons { justify-content: center !important; }
+    .wp-block-cover__inner-container .wp-block-button { transform: translateY(10px); }
+    .wp-block-cover.is-light:hover .wp-block-cover__image-background { transform: scale(1.03); }
+    .wp-block-cover.is-light:hover .wp-block-cover__background { transform: scale(1.01); }
+}
+
+/* ===============================
+4. H2 Gutenberg - Underline Effect
+=============================== */
+.wp-block-heading.has-white-color.has-text-color em {
+    position: relative !important;
+    display: inline-block !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    color: #064b74 !important;
+    transition: color 0.3s ease !important;
+}
+.wp-block-heading.has-white-color.has-text-color em::after,
+.wp-block-heading.has-white-color.has-text-color em::before {
+    content: '' !important;
+    position: absolute !important;
+    width: 100% !important;
+    height: 2px !important;
+    background: linear-gradient(to right, #ff0000, #00ffff) !important;
+    transform: scaleX(0) !important;
+    transition: transform 0.4s ease-out !important;
+}
+.wp-block-heading.has-white-color.has-text-color em::after { bottom: -5px !important; left: 0 !important; transform-origin: right !important; }
+.wp-block-heading.has-white-color.has-text-color em::before { top: -5px !important; left: 0 !important; transform-origin: left !important; }
+.wp-block-heading.has-white-color.has-text-color em:hover::after,
+.wp-block-heading.has-white-color.has-text-color em:hover::before { transform: scaleX(1) !important; }
+
+/* ===============================
+5. Footer Styles
+=============================== */
+.site-primary-footer-wrap { background-color: #121212; color: #cccccc; padding: 50px 20px; font-family: Arial, sans-serif; }
+.site-primary-footer-wrap h3.wp-block-heading, .site-primary-footer-wrap h6.wp-block-heading { color: #ffffff; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 0.5px; }
+.site-primary-footer-wrap p { color: #cccccc; font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px; }
+.site-primary-footer-wrap a { color: #cccccc; text-decoration: none; transition: color 0.3s ease; }
+/*.site-primary-footer-wrap a:hover { color: #ffb800; }*/
+.site-primary-footer-wrap .wp-block-columns { display: flex; flex-wrap: wrap; gap: 30px; }
+.site-primary-footer-wrap .wp-block-column { flex: 1; min-width: 200px; }
+@media (max-width: 1024px) { .site-primary-footer-wrap .wp-block-columns { flex-direction: column; gap: 20px; } }
+@media (max-width: 768px) { .site-primary-footer-wrap { padding: 30px 15px; } .site-primary-footer-wrap h3.wp-block-heading, .site-primary-footer-wrap h6.wp-block-heading { font-size: 1rem; } .site-primary-footer-wrap p { font-size: 0.85rem; } }
+
+/* ===============================
+6. Bloc Features
+=============================== 
+.custom-feature-block { border: 2px dotted #000; border-radius: 29px; padding: 30px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.custom-feature-block .wp-block-column { flex: 1; min-width: 220px; text-align: center; }
+.custom-feature-block .wp-block-column img { width: 100px; height: auto; display: inline-block; margin-bottom: 15px; transition: transform 0.3s ease; }
+.custom-feature-block .wp-block-column img:hover { transform: scale(1.1); }
+.custom-feature-block .wp-block-column p { font-size: 0.95rem; line-height: 1.6; margin: 0 auto; max-width: 250px; } */
+
+/* ===============================
+7. Produits WooCommerce
+=============================== */
+.wc-block-product-template__responsive.columns-3 .wc-block-product { transform: scale(0.9); transform-origin: top center; }
+.wc-block-product-template__responsive .wc-block-components-product-image img { max-width: 80%; height: auto; margin: 0 auto; display: block; }
+.wc-block-product-template__responsive .wp-block-post-title { font-size: 0.9rem; }
+.wc-block-product-template__responsive .woocommerce-Price-amount { font-size: 0.85rem; }
+
+/* ===============================
+8. Bouton Glow
+=============================== */
+.glow-on-hover { width: auto; min-width: 180px; height: 50px; border: none; outline: none; color: #fff; background: #064b74; cursor: pointer; position: relative; z-index: 0; border-radius: 10px; display: inline-flex; justify-content: center; align-items: center; padding: 0 20px; transition: transform 0.2s ease-in-out; }
+.glow-on-hover:hover { transform: scale(1.05); }
+.glow-on-hover:before { content: ''; background: linear-gradient(45deg,#ff0000,#ff7300,#fffb00,#48ff00,#00ffd5,#002bff,#7a00ff,#ff00c8,#ff0000); position: absolute; top: -2px; left: -2px; background-size: 400%; z-index: -1; filter: blur(5px); width: calc(100% + 4px); height: calc(100% + 4px); animation: glowing 20s linear infinite; opacity: 0; transition: opacity 0.3s ease-in-out; border-radius: 10px; }
+.glow-on-hover:hover:before { opacity: 1; }
+.glow-on-hover:after { content: ''; position: absolute; width: 100%; height: 100%; background: #064b74; left: 0; top: 0; border-radius: 10px; z-index: -1; }
+.glow-on-hover:active { color: #000; transform: scale(0.95); }
+@keyframes glowing { 0%{background-position:0 0} 50%{background-position:400% 0} 100%{background-position:0 0} }
+@media (max-width: 1024px) { .glow-on-hover { min-width: 150px; font-size: 15px; padding: 12px 25px; height: 45px; } }
+@media (max-width: 768px) { .glow-on-hover { min-width: 120px; font-size: 14px; padding: 10px 20px; height: 40px; } }
+
+/* ===============================
+Texte central responsive
+=============================== */
+.has-text-align-center { font-size: clamp(16px, 3.5vw, 25px); line-height: 1.4; margin-bottom: 1rem; }
+
+/* ===============================
+Images Cover responsive
+=============================== */
+.wp-block-cover__image-background { width: 100%; height: auto; object-fit: cover; object-position: center center; }
+
+/* ===============================
+Colonnes flexibles
+=============================== */
+.wp-block-columns.alignfull { display: flex; flex-wrap: wrap; gap: 20px; padding-top: var(--wp--preset--spacing--50); padding-bottom: var(--wp--preset--spacing--50); }
+.wp-block-column { flex: 1 1 300px; display: flex; flex-direction: column; align-items: stretch; margin-bottom: 20px; }
+.wp-block-column .wp-block-cover { width: 100%; height: auto; border-radius: 15px; overflow: hidden; position: relative; }
+
+@media (max-width: 1024px) {
+    .wp-block-columns.alignfull { flex-direction: column; gap: 15px; padding-top: 30px; pasdding-bottom: 30px; }
+    .wp-block-column { flex: 1 1 100%; }
+    .wp-block-cover__inner-container p { font-size: clamp(14px, 4vw, 22px); }
+}
+
+@media (max-width: 768px) {
+    .wp-block-cover__inner-container p { font-size: clamp(12px, 5vw, 20px); text-align: center; }
+}
+
+/* ===============================
+Hide specific blocks on tablet and mobile
+=============================== */
+@media (max-width: 1024px) {
+    .wp-block-columns.are-vertically-aligned-bottom.is-not-stacked-on-mobile,
+    .wp-block-columns.are-vertically-aligned-top.wp-container-core-columns-is-layout-c75c3dce,
+    .wp-block-columns.are-vertically-aligned-top.wp-container-core-columns-is-layout-f9f3e447 { display: none; }
+}
+
+/* ========== Responsive tablet layout for columns block ========== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .wp-container-core-columns-is-layout-0debf45c {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wp-container-core-columns-is-layout-0debf45c .wp-block-column:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .wp-container-core-columns-is-layout-0debf45c .wp-block-column {
+    text-align: center;
+    padding: 0 !important;
+  }
+
+  .wp-container-core-columns-is-layout-0debf45c img {
+    width: 80% !important;
+    height: auto !important;
+  }
+
+  .wp-container-core-columns-is-layout-0debf45c p {
+    text-align: center;
+    margin-top: 10px;
+  }
+}
+	
+
+
+/* --- Hide the "Fuller Hair Starts Now" block only on mobile --- */	
+@media (max-width: 767px) {
+  .Fuller-Hair-Starts-Now {
+    display: none !important;
+  }
+}
+
+
+/* --- Hide the "Fuller-Hair-Starts-Now-desktop-tablette" block on tablet & desktop --- */
+@media (min-width: 768px) {
+  .Fuller-Hair-Starts-Now-desktop-tablette {
+    display: none !important;
+  }
+}
+
+
+
+/* Masquer par défaut sur desktop et tablette */
+.hide-tablet-desktop {
+  display: none;
+}
+
+/* Afficher uniquement sur mobile (max 768px) */
+@media (max-width: 768px) {
+  .hide-tablet-desktop {
+    display: block;
+  }
+}
+
+
+/* ====== HIDE BLOCK ON DESKTOP ====== 
+@media (min-width: 1025px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+*/
+
+/* ✅ Hide only on desktop (width ≥ 1025px) */
+@media screen and (min-width: 1025px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+
+/* ✅ Hide on tablets only (between 768px and 1024px) */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+
+
+/*
+
+ Cacher le bloc sur desktop et tablette 
+.hide-tablet-mobile-time-line {
+    display: block; /* visible par défaut 
+}
+	
+/* Desktop : >1024px 
+@media (min-width: 1025px) {
+    .hide-tablet-mobile-time-line {
+        display: none;
+    }
+}
+
+	
+
+Tablette : 768px à 1024px 
+@media (min-width: 768px) and (max-width: 1024px) {
+    .hide-tablet-mobile-time-line {
+        display: none;
+    }
+}
+
+/* Mobile : <768px 
+@media (max-width: 767px) {
+    .hide-tablet-mobile-time-line {
+        display: block;
+    }
+}
+
+*/
+
+/* === Bloc des icônes Follixyl === */
+.wp-container-core-columns-is-layout-f5a44f5b {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  text-align: center;
+}
+
+/* Chaque colonne - version desktop (4 colonnes) */
+.wp-container-core-columns-is-layout-f5a44f5b .wp-block-column {
+  flex: 1 1 22%;
+  max-width: 22%;
+  box-sizing: border-box;
+}
+
+/* Images */
+.wp-container-core-columns-is-layout-f5a44f5b img {
+  margin: 0 auto;
+  display: block;
+  height: auto;
+}
+
+/* Texte */
+.wp-container-core-columns-is-layout-f5a44f5b p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #333;
+}
+
+/* === Tablette : 2 colonnes === */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .wp-container-core-columns-is-layout-f5a44f5b .wp-block-column {
+    flex: 1 1 45%;
+    max-width: 45%;
+  }
+}
+
+/* === Mobile : 1 colonne === */
+@media (max-width: 768px) {
+  .wp-container-core-columns-is-layout-f5a44f5b {
+    gap: 20px;
+  }
+
+  .wp-container-core-columns-is-layout-f5a44f5b .wp-block-column {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .wp-container-core-columns-is-layout-f5a44f5b img {
+    width: 90px;s
+  }
+
+ /* .wp-container-core-columns-is-layout-f5a44f5b p {
+    font-size: 13px;
+  }
+}
+
+/* Cacher sur mobile et tablette uniquement */
+@media (max-width: 1024px) {
+  .hide-tablet-mobile-time-line {
+    display: none !important;
+  }
+}
+
+
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    p.Fuller-Hair-Starts-Now {
+        margin-right: 300px;
+    }
+}
+
+/* Appliquer margin-bottom uniquement sur mobile pour le h2 spécifique */
+@media (max-width: 768px) {
+  h2.follixyl-heading {
+    margin-bottom: -300px !important;
+  }
+}
+
+/* Appliquer font-size 24px uniquement sur mobile */
+@media (max-width: 768px) {
+  .change-size-mobile {
+    font-size: 24px !important;
+  }
+}
+
+
+/* Styles uniquement sur mobile */
+@media only screen and (max-width: 768px) {
+  .title-mobile-small {
+    font-size: 11px !important;      /* taille du texte sur mobile */
+    margin-bottom: 20px !important;  /* marge en bas sur mobile */
+  }
+}
+
+
+@media only screen and (max-width: 768px) {
+  .enlarge-mobile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px; /* espace entre les deux icônes */
+    margin-bottom: -35px; /* ton réglage demandé */
+    flex-wrap: wrap; /* permet de passer à la ligne si l’espace manque */
+  }
+
+  .enlarge-mobile img {
+    width: 90px; /* agrandit les icônes */
+    height: auto;
+    transform: scale(2.5);
+    transition: transform 0.3s ease;
+    margin-bottom: 30px; /* 👈 espace sous chaque icône */
+
+  }
+
+  .enlarge-mobile span,
+  .enlarge-mobile p {
+    font-size: 13px; /* texte lisible sur mobile */
+    text-align: center;
+  }
+}
+
+
+@media only screen and (max-width: 600px) {
+  .wp-block-columns.is-not-stacked-on-mobile.is-layout-flex.wp-container-core-columns-is-layout-a4c9e5e1.wp-block-columns-is-layout-flex {
+    margin-top: 55px !important;
+  }
+}
+		
+		
+		
+/* Cacher image-couple sur tablette et mobile */
+@media (max-width: 1024px) { /* tablette et mobile */
+    .image-couple {
+        display: none !important;
+    }
+}
+		
+/* Desktop uniquement */
+@media (min-width: 1025px) {
+    .wp-image-1190 {
+        margin-left: 100px !important;
+    }
+}		
+			
+/* Styles tablette pour enlarge-mobile */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .enlarge-mobile {
+        margin-top: 47px !important;
+        padding-top: 29px !important;
+    }
+}
+
+
+		
+
+img.wp-image-1485 {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+}
+
+/* =========================
+Cacher sur desktop uniquement (≥1025px)
+========================= */
+@media screen and (min-width: 1025px) {
+  .cover-mobile-img,
+  .cover-mobile-title,
+  .cover-mobile-p {
+    display: none !important;        /* Masquer le bloc */
+  }
+}
+
+/* =========================
+Mobile : ≤768px
+========================= */
+@media screen and (max-width: 768px) {
+  .cover-mobile-img,
+  .cover-mobile-title,
+  .cover-mobile-p {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-align: left !important;
+    font-size: 7px !important;
+  }
+}
+
+/* =========================
+Tablette : 769px – 1024px
+=========================  */	
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .cover-mobile-img,
+  .cover-mobile-title,
+  .cover-mobile-p {
+	    font-size: 22px !important;
+  }
+}
+
+
+/*
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .wp-block-cover__inner-container h2.trusted-science-title {
+    font-size: 24px !important;
+  }
+}
+*/
+
+.wp-image-1569 {
+  max-width: 100%;   /* l'image ne dépassera jamais son conteneur */
+  height: auto;      /* conserve les proportions */
+  display: block;    /* supprime l'espace blanc sous l'image */
+}
+
+/* si tu veux forcer que l'image remplisse toujours le conteneur (crop possible) */
+.responsive-cover {
+  width: 100%;
+  aspect-ratio: 1024 / 320; /* ratio original — garde proportions */
+  object-fit: cover;        /* crop si nécessaire */
+  display: block;
+}
+
+
+/* Afficher par défaut (desktop) */
+.cover-desktop {
+  display: block !important;
+}
+
+/* Cacher sur mobile et tablette (jusqu’à 1024px) */
+@media only screen and (max-width: 1024px) {
+  .cover-desktop {
+    display: none !important;
+  }
+}
+
+
+
+
+/* --- Ajustement taille et position pour tablette --- 
+@media (min-width: 768px) and (max-width: 1024px) {
+  .Fuller-Hair-Starts-Now {
+   /*  font-size: 2px;       /* ajuster la taille du texte du h5
+    line-height: 1.3;      /* ajuster l’interligne si nécessaire 
+    margin-top: 40px;      /* décalage vertical 
+    margin-right: 200px;  
+    text-align: left ;    /* centrer le texte 
+   /* max-width: 90%;        /* limiter la largeur si besoin 
+    transform: translateY(0);
+    transform: translateX(100); /* ajuster verticalement si besoin 
+  }
+}
+}
+*/

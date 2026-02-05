@@ -1,0 +1,24 @@
+/* Styles bannière animée globale */
+#custom-notice {
+    background: #064b74;
+    color: #fff;
+    padding: 12px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 500;
+    z-index: 9999;
+}
+
+/* Texte animé */
+#custom-notice .notice-text {
+    display: inline-block;
+    animation: scroll-text 30s linear infinite;
+}
+
+@keyframes scroll-text {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}

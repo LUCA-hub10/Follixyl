@@ -1,0 +1,163 @@
+/* ==============================
+   Follixyl Quiz – General Style
+   ============================== */
+.qsm-quiz {
+    max-width: 700px;
+    margin: 40px auto;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Progress Bar */
+.qsm-quiz .qsm-progress-bar-container {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 25px;
+}
+.qsm-quiz .qsm-progress-bar {
+    height: 8px;
+    background-color: #0073e6; /* Follixyl blue */
+    border-radius: 4px;
+}
+
+/* ==============================
+   Questions & Options
+   ============================== */
+.qsm-quiz .qsm-question {
+    margin-bottom: 25px;
+}
+
+.qsm-quiz .qsm-question h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.qsm-quiz .qsm-question .qsm-answer {
+    display: block;
+    background: #f7f7f7;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    border: 1px solid #ddd;
+}
+
+.qsm-quiz .qsm-question .qsm-answer:hover {
+    background: #e0f0ff;
+    transform: translateY(-2px);
+}
+
+/* Selected answer style */
+.qsm-quiz .qsm-question .qsm-answer.qsm-selected {
+    background-color: #0073e6;
+    color: #fff;
+    border-color: #005bb5;
+}
+
+/* ==============================
+   Buttons
+   ============================== */
+.qsm-quiz .qsm-next,
+.qsm-quiz .qsm-submit {
+    background-color: #0073e6;
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.qsm-quiz .qsm-next:hover,
+.qsm-quiz .qsm-submit:hover {
+    background-color: #005bb5;
+}
+
+/* ==============================
+   Result Page
+   ============================== */
+.qsm-quiz .qsm-result-page {
+    text-align: center;
+    padding: 20px;
+}
+
+.qsm-quiz .qsm-result-page h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #0073e6;
+}
+
+.qsm-quiz .qsm-result-page p {
+    font-size: 16px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.qsm-quiz .qsm-result-page a {
+    display: inline-block;
+    background-color: #0073e6;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+.qsm-quiz .qsm-result-page a:hover {
+    background-color: #005bb5;
+}
+
+/* ==============================
+   Responsive
+   ============================== */
+@media (max-width: 768px) {
+    .qsm-quiz {
+        padding: 20px 15px;
+    }
+
+    .qsm-quiz .qsm-question h3 {
+        font-size: 18px;
+    }
+
+    .qsm-quiz .qsm-next,
+    .qsm-quiz .qsm-submit,
+    .qsm-quiz .qsm-result-page a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .qsm-quiz .qsm-question h3 {
+        font-size: 16px;
+    }
+
+    .qsm-quiz .qsm-question .qsm-answer {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .qsm-quiz .qsm-result-page h2 {
+        font-size: 20px;
+    }
+
+    .qsm-quiz .qsm-result-page p {
+        font-size: 14px;
+    }
+}

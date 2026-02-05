@@ -1,0 +1,179 @@
+/* ===============================
+Doctor Space Form Styles (isolé)
+=============================== */
+.doctor-space-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ /* min-height: 100vh;*/
+  width: 100%;
+  position: relative;
+ /* background: url('https://follixyl.com/wp-content/uploads/2025/10/p2doctor-space-follixyl.png') no-repeat center/cover;*/
+  z-index: 0;
+}
+/*
+.doctor-space-section::before {
+  content: "";
+  background-color: rgba(0,0,0,0.6);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+*/
+.doctor-space-section .form-box {
+  position: relative;
+  width: 400px;
+  padding: 50px 30px;
+  background: #064b74;
+  border-radius: 20px;
+  border: 2px solid rgba(255,255,255,0.5);
+  backdrop-filter: blur(15px);
+  z-index: 1;
+}
+
+.doctor-space-section h2 {
+  color: #fff !important;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2em;
+}
+
+/* Inputs & Textareas */
+.doctor-space-section .inputbox {
+  position: relative;
+  border-bottom: 2px solid #fff !important;
+  margin: 25px 0;
+}
+
+.doctor-space-section .inputbox label {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  color: #fff; !important;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: 0.3s;
+}
+
+/* Spécifique Doctor Space uniquement */
+body.page-doctor-space .doctor-space-section .inputbox input,
+body.page-doctor-space .doctor-space-section .inputbox textarea {
+    width: 100%;
+    padding: 10px 35px 10px 5px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 1em;
+    height: 50px;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+
+.doctor-space-section .inputbox input:focus ~ label,
+.doctor-space-section .inputbox input:valid ~ label {
+  top: -8px;
+  font-size: 0.85em;
+}
+
+.doctor-space-section .inputbox ion-icon {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #064b74 !important;
+}
+
+.doctor-space-section .toggle-pass {
+  position: absolute;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #fff !important;
+}
+
+/* Forget / Remember */
+.doctor-space-section .forget {
+  display: flex;
+  justify-content: space-between;
+  color: #fff !important;
+  font-size: 0.85em;
+  margin: -10px 0 20px;
+}
+
+.doctor-space-section .forget label { color: #fff !important; }
+.doctor-space-section .forget input { margin-right: 5px; }
+.doctor-space-section .forget a { color: #fff !important; text-decoration: none; }
+.doctor-space-section .forget a:hover { text-decoration: underline; }
+
+/* Button */
+.doctor-space-section button {
+  width: 100% !important;
+  padding: 12px !important;
+  border-radius: 40px !important;
+  background: #fff !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  margin-top: 15px !important;
+  position: relative !important;
+  color: #000 !important;
+}
+
+.doctor-space-section button:disabled { cursor: not-allowed !important; opacity: 0.6 !important; }
+
+/* Spinner */
+.doctor-space-section .spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff !important;
+  border-top: 3px solid #FF4B26 !important;
+  border-radius: 50% !important;
+  animation: spin 1s linear infinite !important;
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none !important;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Form messages */
+.doctor-space-section .form-message { 
+  margin-top: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Valid / Invalid */
+.doctor-space-section .inputbox.valid input { border-color: lightgreen !important; }
+.doctor-space-section .inputbox.invalid input { border-color: red !important; }
+
+/* Register / Switch form */
+.doctor-space-section .register { 
+  color: #fff;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.doctor-space-section .register a { 
+  color: #FF4B26 !important;
+  font-weight: 600 !important;
+}
+
+/* Responsive */
+@media screen and (max-width:450px){
+  .doctor-space-section .form-box {
+    width: 90% !important;
+    padding: 40px 20px !important;
+  }
+}
